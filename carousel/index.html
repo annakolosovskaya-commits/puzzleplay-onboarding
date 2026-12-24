@@ -112,7 +112,7 @@ function sheet(on){if(innerWidth>=600)return;document.body.classList.toggle('she
 $('#count').onclick=()=>sheet(!document.body.classList.contains('sheet'));$('#scrim').onclick=()=>sheet(false);
 let ok=false;addEventListener('message',e=>{if(e.data&&e.data.t==='ready')ok=true});
 setTimeout(()=>{if(!ok){const t=document.getElementById('ldtxt');t.style.cssText='display:block;padding:24px;text-align:center;line-height:20px';t.innerHTML='This viewer blocked the prototype.<br>Open the file in Chrome or Safari.'}},9000);
-frame.srcdoc=FLOWHTML;})();
+if(FLOWHTML)frame.srcdoc=FLOWHTML;else frame.src='app/index.html';})();
 </script>
 </body>
 </html>
